@@ -14,7 +14,7 @@ authors:
   - Nick McIntyre
 ---
 
-이 가이드에서는 p5.js와 [Node.js](http://nodejs.org)를 함께 사용해 사용자가 만든 그림, 애니메이션, 사운드 프로젝트를 저장하고 불러오는 동적인 애플리케이션을 만들어봅니다! 예를 들어, 캔버스와 상호작용하며 만든 멜로디를 파일로 저장하는 [간단한 멜로디 앱](/tutorials/simple-melody-app/)을 만들 수 있습니다. Node.js를 사용하면 브라우저에서 바로 이러한 파일을 손쉽게 저장하고, 다시 재생하고, 편집할 수 있습니다!
+이 가이드에서는 p5.js와 [Node.js](http://nodejs.org)를 함께 사용해 사용자가 만든 그림, 애니메이션, 사운드 프로젝트를 저장하고 불러오는 동적인 애플리케이션을 만들어봅니다. 예를 들어, 캔버스와 상호작용하며 만든 멜로디를 파일로 저장하는 [간단한 멜로디 앱](/tutorials/simple-melody-app/)을 만들 수 있습니다. Node.js를 사용하면 브라우저에서 바로 이러한 파일을 손쉽게 저장하고, 다시 재생하고, 편집할 수 있습니다.
 
 ![음표가 떠 있는 p5.js 로고에서 HTTP 메서드가 표시된 화살표들이 “Internet”이라고 적힌 구름을 향하고 있습니다. 구름 위에는 “http://” 아이콘이 있습니다. 구름에서 출발한 화살표들은 “Web Server”라고 적힌 분홍색 큐브를 향하며, 큐브 위에는 Node.js 로고가 있습니다.](../images/advanced/node.png)
 
@@ -22,7 +22,7 @@ authors:
 
 - 1부: 사용자가 음계의 음들을 조합해 멜로디를 만들고 재생할 수 있는 [간단한 멜로디 앱](https://editor.p5js.org/Msqcoding/sketches/w_4t5bFYe)을 만듭니다.
 - 2부: 이 튜토리얼에서는 [Node.js](https://nodejs.org/en/about)와 [Express.js](https://expressjs.com/)로 [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) 요청을 라우팅하여 컴퓨터에 저장된 멜로디를 불러오고 재생하는 방법을 배웁니다.
-- 3부: 「Node.js를 활용한 멜로디 앱」(공개 예정!)에서는 [간단한 멜로디 앱](https://editor.p5js.org/Msqcoding/sketches/w_4t5bFYe)에 [Node.js](https://nodejs.org/en/about)와 [Express.js](https://expressjs.com/)를 통합하는 방법을 배웁니다. 사용자가 자신의 컴퓨터에 멜로디를 저장하고 나중에 다시 불러와 재생할 수 있는, 한층 더 발전된 멜로디 앱을 만듭니다.
+- 3부: 「Node.js를 활용한 멜로디 앱」(공개 예정)에서는 [간단한 멜로디 앱](https://editor.p5js.org/Msqcoding/sketches/w_4t5bFYe)에 [Node.js](https://nodejs.org/en/about)와 [Express.js](https://expressjs.com/)를 통합하는 방법을 배웁니다. 사용자가 자신의 컴퓨터에 멜로디를 저장하고 나중에 다시 불러와 재생할 수 있는, 한층 더 발전된 멜로디 앱을 만듭니다.
 
 ## 사전 준비
 
@@ -31,9 +31,9 @@ authors:
 
 ## 하이퍼텍스트 전송 프로토콜(HTTP) 소개
 
-많은 웹사이트의 URL이 왜 `https://...`로 시작하는지 궁금했던 적이 있나요? 인터넷에 연결되어 서로 통신하는 컴퓨터는 [클라이언트와 서버](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works) 역할을 합니다. 클라이언트는 여러분이 인터넷에 접속할 때 사용하는 컴퓨터이고, 서버는 웹 페이지나 앱 등의 정보를 저장하는 컴퓨터입니다. 웹 브라우저로 [인터넷](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/How_does_the_Internet_work)에 접속하면, 브라우저는 [HTTP(하이퍼텍스트 전송 프로토콜)](https://developer.mozilla.org/en-US/docs/Web/HTTP)를 사용하여 HTML 문서, 이미지, 스타일시트, 스크립트 등의 리소스가 있는 서버와 통신합니다. 브라우저에서 어떤 페이지를 보든, 화면에 표시할 웹 페이지를 가져오기 위해 웹 서버와 통신해야 합니다!
+많은 웹사이트의 URL이 왜 `https://...`로 시작하는지 궁금했던 적이 있나요? 인터넷에 연결되어 서로 통신하는 컴퓨터는 [클라이언트와 서버](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works) 역할을 합니다. 클라이언트는 여러분이 인터넷에 접속할 때 사용하는 컴퓨터이고, 서버는 웹 페이지나 앱 등의 정보를 저장하는 컴퓨터입니다. 웹 브라우저로 [인터넷](https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Web_mechanics/How_does_the_Internet_work)에 접속하면, 브라우저는 [HTTP(하이퍼텍스트 전송 프로토콜)](https://developer.mozilla.org/en-US/docs/Web/HTTP)를 사용하여 HTML 문서, 이미지, 스타일시트, 스크립트 등의 리소스가 있는 서버와 통신합니다. 브라우저에서 어떤 페이지를 보든, 화면에 표시할 웹 페이지를 가져오기 위해 웹 서버와 통신해야 합니다.
 
-[p5.js 웹 에디터](https://editor.p5js.org/)를 사용할 때 코드는 웹 브라우저 안에서 실행됩니다. 따라서 프로젝트를 불러오고, 저장하고, 수정하고, 삭제할 때 [HTTP 메서드](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)가 사용됩니다. 사용자가 상호작용을 통해 파일을 읽거나 쓰는 앱과 프로젝트를 만들 때도, 이 과정을 안전하고 간편하게 처리하기 위해 [HTTP 메서드](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)를 사용합니다!
+[p5.js 웹 에디터](https://editor.p5js.org/)를 사용할 때 코드는 웹 브라우저 안에서 실행됩니다. 따라서 프로젝트를 불러오고, 저장하고, 수정하고, 삭제할 때 [HTTP 메서드](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)가 사용됩니다. 사용자가 상호작용을 통해 파일을 읽거나 쓰는 앱과 프로젝트를 만들 때도, 이 과정을 안전하고 간편하게 처리하기 위해 [HTTP 메서드](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods)를 사용합니다.
 
 ![p5.js 웹 에디터가 HTTP GET 메서드를 사용해 웹 서버에서 index.html, sketch.js, style.css 파일을 불러와 스케치를 표시하는 과정을 보여주는 다이어그램입니다. 화살표들은 웹 브라우저의 에디터에서 출발해 “Internet”이라고 적힌 구름을 지나 “Web Server”라고 적힌 분홍색 상자를 향합니다.](../images/advanced/client-server-diagram.svg)
 
@@ -123,7 +123,7 @@ cd downloads/melody_app_starter-main
   npm install express
   ```
 
-  Express.js를 설치할 때 `npm`을 사용한다는 점을 확인하세요!
+  Express.js를 설치할 때 `npm`을 사용한다는 점을 확인하세요.
 
 - **설치 확인하기:** 터미널에 다음 명령어를 입력하고 Enter 키를 눌러 Express.js의 설치 여부를 확인할 수 있습니다.
 
